@@ -1,0 +1,40 @@
+﻿{% extends 'dashboard/base.html' %}
+
+{% block title %}داشبورد اصلی{% endblock %}
+
+{% block content %}
+    <!-- کارت خوش‌آمدگویی -->
+    <div class="welcome-card mb-5">
+        <h2 class="fw-bold">خوش آمدید، {{ user.get_full_name|default:user.username }}</h2>
+        <p class="lead mb-0">به سامانه مدیریت درخواست‌های WebBahre خوش آمدید. از منوی سمت راست گزینه مورد نظر خود را انتخاب کنید.</p>
+    </div>
+
+    <!-- کارت‌های ویژگی -->
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h3 class="mb-3">لطفاً یکی از گزینه‌های زیر را انتخاب کنید</h3>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card text-center p-5 shadow-sm">
+                <div class="mb-3 fs-1 text-primary">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h4 class="mb-2">بهرهب</h4>
+                <p class="text-muted mb-3">دسترسی به بخش اصلی بهره‌برداری و مدیریت درخواست‌ها</p>
+                <a href="{% url 'register_request' %}" class="btn btn-primary btn-lg">برو به بهرهب</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card text-center p-5 shadow-sm">
+                <div class="mb-3 fs-1 text-success">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h4 class="mb-2">دستیار هوش مصنوعی</h4>
+                <p class="text-muted mb-3">پرسش و گفتگو با دستیار هوشمند برای راهنمایی</p>
+                <a href="{% url 'ai_assistant' %}" class="btn btn-success btn-lg">شروع گفتگو</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
